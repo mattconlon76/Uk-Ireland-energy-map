@@ -15,3 +15,65 @@
     "source_url": "https://www.edfenergy.com/energy/power-station/daily-statuses"
   }
 ]
+  },
+  {
+    "id": "UK-NUC-002",
+    "name": "Torness",
+    "country": "Scotland",
+    "region": "East Lothian",
+    "type": "Nuclear",
+    "technology": "AGR",
+    "operator": "EDF Energy",
+    "capacity_mw": 1290,
+    "status": "Operational",
+    "lat": 55.9679,
+    "lon": -2.4086,
+    "source": "Global Energy Monitor / Wikipedia",
+    "source_url": "https://www.gem.wiki/Torness_nuclear_power_plant"
+  },
+  {
+    "id": "UK-NUC-003",
+    "name": "Hartlepool",
+    "country": "England",
+    "region": "Teesside",
+    "type": "Nuclear",
+    "technology": "AGR",
+    "operator": "EDF Energy",
+    "capacity_mw": 1185,
+    "status": "Operational",
+    "lat": 54.6341,
+    "lon": -1.1801,
+    "source": "Global Energy Monitor / Wikipedia",
+    "source_url": "https://www.gem.wiki/Hartlepool_nuclear_power_plant"
+  },
+  {
+    "id": "UK-NUC-004",
+    "name": "Heysham 1",
+    "country": "England",
+    "region": "Lancashire",
+    "type": "Nuclear",
+    "technology": "AGR",
+    "operator": "EDF Energy",
+    "capacity_mw": 1060,
+    "status": "Operational",
+    "lat": 54.033,
+    "lon": -2.919,
+    "source": "UK Power Stations Atlas / Wikidata",
+    "source_url": "https://www.octary.com/power-stations/station.php?slug=heysham-1"
+  },
+  {
+    "id": "UK-NUC-005",
+    "name": "Heysham 2",
+    "country": "England",
+    "region": "Lancashire",
+    "type": "Nuclear",
+    "technology": "AGR",
+    "operator": "EDF Energy",
+    "capacity_mw": 1240,
+    "status": "Operational",
+    "lat": 54.028,
+    "lon": -2.913,
+    "source": "UK Power Stations Atlas",
+    "source_url": "https://www.octary.com/power-stations/station.php?slug=heysham-2"
+  }
+]
