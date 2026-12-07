@@ -755,7 +755,7 @@ class Tests(unittest.TestCase):
 
         self.assertEqual(
             edf_time("Fri, 03/07/2026 - 11:30"),
-            "2026-07,
+            "2026-07-03T11:30+01:00",
         )
 
         self.assertEqual(
