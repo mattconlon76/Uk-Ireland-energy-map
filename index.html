@@ -8,7 +8,30 @@
 
   <link rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+/* Light / Dark Toggle */
+#mapStyleToggle {
+  position: absolute;
+  top: 105px;
+  right: 20px;
+  z-index: 1100;
+  background: #17243a;
+  color: white;
+  border: 1px solid #4b607d;
+  border-radius: 6px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
+#mapStyleToggle:hover {
+  background: #304563;
+}
+
+/* Move filters below the map toggle */
+.filter-panel {
+  top: 160px;
+}
   <style>
     body {
       margin: 0;
@@ -132,7 +155,28 @@ const darkMap = L.tileLayer(
 
 // Set dark mode as default
 darkMap.addTo(map);
+// Light / Dark Mode Toggle
+const mapStyleToggle = document.getElementById('mapStyleToggle');
 
+mapStyleToggle.addEventListener('click', function() {
+
+  if (map.hasLayer(darkMap)) {
+
+    map.removeLayer(darkMap);
+    lightMap.addTo(map);
+
+    mapStyleToggle.textContent = '🌙 Dark Mode';
+
+  } else {
+
+    map.removeLayer(lightMap);
+    darkMap.addTo(map);
+
+    mapStyleToggle.textContent = '☀️ Light Mode';
+
+  }
+
+});
   // Create infrastructure layers
   const nuclear = L.layerGroup().addTo(map);
   const ccgt = L.layerGroup().addTo(map);
