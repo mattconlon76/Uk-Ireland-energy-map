@@ -1,0 +1,17 @@
+[
+  {
+    "id": "UK-NUC-001",
+    "name": "Sizewell B",
+    "country": "England",
+    "region": "Suffolk",
+    "type": "Nuclear",
+    "technology": "PWR",
+    "operator": "EDF Energy",
+    "capacity_mw": 1198,
+    "status": "Operational",
+    "lat": 52.2144,
+    "lon": 1.6189,
+    "source": "EDF Energy / Wikidata / OpenStreetMap",
+    "source_url": "https://www.edfenergy.com/energy/power-station/daily-statuses"
+  }
+]
