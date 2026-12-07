@@ -30,3 +30,32 @@ jobs:
       - name: Run nuclear extraction tests
         run: |
           python scripts/update_nuclear.py --test
+      - name: Test live EDF data extraction
+        run: |
+          mkdir -p test-output
+
+          cp Nuclear_Operations.json test-output/Nuclear_Operations.json
+
+          python scripts/update_nuclear.py \
+            --assets Nuclear_Stations.json \
+            --output test-output/Nuclear_Operations.json
+
+      - name: Validate extracted nuclear data
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+
+          data = json.loads(
+              Path('test-output/Nuclear_Operations.json').read_text()
+          )
+
+          assert len(data) == 5, 'Expected five nuclear stations'
+
+          for station in data:
+              assert 'generation_mw' in station
+              assert 'data_timestamp' in station
+              assert 'reactors' in station
+
+          print('SUCCESS: Five nuclear stations validated')
+          "
