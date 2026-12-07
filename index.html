@@ -136,26 +136,6 @@ https://github.com/mattconlon76/Uk-Ireland-energy-map/tree/main
   };
 
 
-    const marker = L.circleMarker(
-      [site.lat, site.lon],
-      {
-        radius: 8,
-        color: colours[site.type],
-        fillColor: colours[site.type],
-        fillOpacity: 0.85
-      }
-    );
-
-    marker.bindPopup(`
-      <strong>${site.name}</strong><br>
-      Technology: ${site.type}<br>
-      Capacity: ${site.capacity}
-    `);
-
-    marker.addTo(layers[site.type]);
-
-  });
-
   // Layer selection
   L.control.layers(null, {
     "Nuclear": nuclear,
