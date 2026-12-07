@@ -82,29 +82,40 @@ https://github.com/mattconlon76/Uk-Ireland-energy-map/tree/main
 
   // Example site data
   // Illustrative test markers, not a verified asset register
-  const sites = [
-    {
-      name: "Example Nuclear Site",
-      lat: 54.0,
-      lon: -3.0,
-      type: "Nuclear",
-      capacity: "Test data"
-    },
-    {
-      name: "Example CCGT Site",
-      lat: 53.0,
-      lon: -1.5,
-      type: "CCGT",
-      capacity: "Test data"
-    },
-    {
-      name: "Example Gas Terminal",
-      lat: 52.0,
-      lon: 1.5,
-      type: "Gas",
-      capacity: "Test data"
-    }
-  ];
+    // Load real power station data from our JSON database
+  fetch('./power_stations.json')
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Unable to load power station data');
+      }
+      return response.json();
+    })
+    .then(sites => {
+      sites.forEach(site => {
+
+        const marker = L.circleMarker(
+          [site.lat, site.lon],
+          {
+            radius: 8,
+            color: colours[site.type],
+            fillColor: colours[site.type],
+            fillOpacity: 0.85
+          }
+        );
+
+        marker.bindPopup(`
+          <strong>${site.name}</strong><br>
+          Technology: ${site.type}<br>
+          Capacity: ${site.capacity_mw} MW<br>
+          Operator: ${site.operator}<br>
+          Status: ${site.status}
+        `);
+
+        marker.addTo(layers[site.type]);
+
+      });
+    })
+    .catch(error => console.error('Data loading error:', error));
 
   const colours = {
     Nuclear: "#9b59b6",
@@ -124,8 +135,6 @@ https://github.com/mattconlon76/Uk-Ireland-energy-map/tree/main
     Gas: gas
   };
 
-  // Add sites to the map
-  sites.forEach(site => {
 
     const marker = L.circleMarker(
       [site.lat, site.lon],
