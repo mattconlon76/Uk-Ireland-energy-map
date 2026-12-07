@@ -1,1 +1,163 @@
 https://github.com/mattconlon76/Uk-Ireland-energy-map/tree/main
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UK & Ireland Energy Intelligence Map</title>
+
+  <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+    }
+
+    header {
+      padding: 18px 25px;
+      background: #17243a;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      color: #aebed3;
+    }
+
+    #map {
+      height: calc(100vh - 100px);
+      width: 100%;
+    }
+
+    .legend {
+      background: white;
+      color: #222;
+      padding: 12px;
+      border-radius: 6px;
+      line-height: 25px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>UK & Ireland Energy Intelligence Map</h1>
+  <p>Electricity Generation | Gas Infrastructure | Energy Markets</p>
+</header>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+  // Create the map
+  const map = L.map('map').setView([54.5, -4.5], 6);
+
+  // Add background mapping
+  L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
+    }
+  ).addTo(map);
+
+  // Create infrastructure layers
+  const nuclear = L.layerGroup().addTo(map);
+  const ccgt = L.layerGroup().addTo(map);
+  const ocgt = L.layerGroup().addTo(map);
+  const biomass = L.layerGroup().addTo(map);
+  const wind = L.layerGroup().addTo(map);
+  const gas = L.layerGroup().addTo(map);
+
+  // Example site data
+  // Illustrative test markers, not a verified asset register
+  const sites = [
+    {
+      name: "Example Nuclear Site",
+      lat: 54.0,
+      lon: -3.0,
+      type: "Nuclear",
+      capacity: "Test data"
+    },
+    {
+      name: "Example CCGT Site",
+      lat: 53.0,
+      lon: -1.5,
+      type: "CCGT",
+      capacity: "Test data"
+    },
+    {
+      name: "Example Gas Terminal",
+      lat: 52.0,
+      lon: 1.5,
+      type: "Gas",
+      capacity: "Test data"
+    }
+  ];
+
+  const colours = {
+    Nuclear: "#9b59b6",
+    CCGT: "#e74c3c",
+    OCGT: "#e67e22",
+    Biomass: "#27ae60",
+    Wind: "#3498db",
+    Gas: "#f1c40f"
+  };
+
+  const layers = {
+    Nuclear: nuclear,
+    CCGT: ccgt,
+    OCGT: ocgt,
+    Biomass: biomass,
+    Wind: wind,
+    Gas: gas
+  };
+
+  // Add sites to the map
+  sites.forEach(site => {
+
+    const marker = L.circleMarker(
+      [site.lat, site.lon],
+      {
+        radius: 8,
+        color: colours[site.type],
+        fillColor: colours[site.type],
+        fillOpacity: 0.85
+      }
+    );
+
+    marker.bindPopup(`
+      <strong>${site.name}</strong><br>
+      Technology: ${site.type}<br>
+      Capacity: ${site.capacity}
+    `);
+
+    marker.addTo(layers[site.type]);
+
+  });
+
+  // Layer selection
+  L.control.layers(null, {
+    "Nuclear": nuclear,
+    "CCGT": ccgt,
+    "OCGT": ocgt,
+    "Biomass": biomass,
+    "Wind": wind,
+    "Gas Infrastructure": gas
+  }).addTo(map);
+
+</script>
+
+</body>
+</html>
