@@ -189,39 +189,63 @@ mapStyleToggle.addEventListener('click', function() {
   // Example site data
   // Illustrative test markers, not a verified asset register
     // Load real power station data from our JSON database
-  fetch('./Nuclear_Stations.json')
-    .then(response => {
-      if (!response.ok) {
-        throw new Error('Unable to load power station data');
+  // Load nuclear asset and operational data together
+Promise.all([
+  fetch('./Nuclear_Stations.json').then(response => {
+    if (!response.ok) throw new Error('Station data unavailable');
+    return response.json();
+  }),
+
+  fetch('./Nuclear_Operations.json').then(response => {
+    if (!response.ok) throw new Error('Operational data unavailable');
+    return response.json();
+  })
+])
+.then(([stations, operations]) => {
+
+  stations.forEach(site => {
+
+    // Match operational data using the unique station ID
+    const op = operations.find(item => item.id === site.id);
+
+    const marker = L.circleMarker(
+      [site.lat, site.lon],
+      {
+        radius: 8,
+        color: colours[site.type],
+        fillColor: colours[site.type],
+        fillOpacity: 0.85
       }
-      return response.json();
-    })
-    .then(sites => {
-      sites.forEach(site => {
+    );
 
-        const marker = L.circleMarker(
-          [site.lat, site.lon],
-          {
-            radius: 8,
-            color: colours[site.type],
-            fillColor: colours[site.type],
-            fillOpacity: 0.85
-          }
-        );
+    marker.bindPopup(`
+      <strong>${site.name}</strong><br><br>
 
-        marker.bindPopup(`
-          <strong>${site.name}</strong><br>
-          Technology: ${site.type}<br>
-          Capacity: ${site.capacity_mw} MW<br>
-          Operator: ${site.operator}<br>
-          Status: ${site.status}
-        `);
+      <b>Asset Information</b><br>
+      Technology: ${site.technology}<br>
+      Installed Capacity: ${site.capacity_mw} MW<br>
+      Operator: ${site.operator}<br><br>
 
-        marker.addTo(layers[site.type]);
+      <b>Operational Information</b><br>
+      Reported Generation: ${op ? op.generation_mw + ' MW' : 'Unavailable'}<br>
+      Status: ${op ? op.operating_status : 'Unavailable'}<br>
+      Next Statutory Outage: ${op ? op.next_statutory_outage : 'Unavailable'}<br><br>
 
-      });
-    })
-    .catch(error => console.error('Data loading error:', error));
+      <small>
+        Data updated: ${op ? op.data_timestamp : 'Unknown'}<br>
+        Historical EDF snapshot, not live data
+      </small>
+    `);
+
+    marker.addTo(layers[site.type]);
+
+  });
+
+})
+.catch(error => {
+  console.error('Nuclear data loading error:', error);
+});
+
 
   const colours = {
     Nuclear: "#9b59b6",
