@@ -1,0 +1,42 @@
+[
+  {
+    "id": "UK-NUC-001",
+    "name": "Sizewell B",
+    "generation_mw": 1204,
+    "operating_status": "Nominal full load",
+    "next_statutory_outage": "February 2028",
+    "data_timestamp": "2026-12-04T11:30:00Z"
+  },
+  {
+    "id": "UK-NUC-002",
+    "name": "Torness",
+    "generation_mw": 1170,
+    "operating_status": "Nominal full load",
+    "next_statutory_outage": "September 2027 (Reactor 1)",
+    "data_timestamp": "2026-12-04T11:30:00Z"
+  },
+  {
+    "id": "UK-NUC-003",
+    "name": "Hartlepool",
+    "generation_mw": 540,
+    "operating_status": "One reactor reported offline",
+    "next_statutory_outage": "March 2027 (Reactor 2)",
+    "data_timestamp": "2026-12-04T11:30:00Z"
+  },
+  {
+    "id": "UK-NUC-004",
+    "name": "Heysham 1",
+    "generation_mw": 490,
+    "operating_status": "One reactor reported offline",
+    "next_statutory_outage": "June 2027 (Reactor 1)",
+    "data_timestamp": "2026-12-04T11:30:00Z"
+  },
+  {
+    "id": "UK-NUC-005",
+    "name": "Heysham 2",
+    "generation_mw": 506,
+    "operating_status": "One reactor undergoing planned outage",
+    "next_statutory_outage": "May 2028 (Reactor 7)",
+    "data_timestamp": "2026-12-04T11:30:00Z"
+  }
+]
