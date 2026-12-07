@@ -44,6 +44,51 @@ https://github.com/mattconlon76/Uk-Ireland-energy-map/tree/main
       border-radius: 6px;
       line-height: 25px;
     }
+        /* Energy filter panel */
+    .filter-panel {
+      position: absolute;
+      top: 115px;
+      right: 20px;
+      z-index: 1000;
+      background: white;
+      color: #222;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+      width: 240px;
+      overflow: hidden;
+    }
+
+    .filter-panel summary {
+      padding: 12px 15px;
+      background: #17243a;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .filter-panel summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .filter-content {
+      padding: 15px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .filter-content h3 {
+      font-size: 14px;
+      margin: 10px 0;
+      color: #17243a;
+    }
+
+    .filter-content label {
+      display: block;
+      margin: 8px 0;
+      font-size: 13px;
+      cursor: pointer;
+    }
   </style>
 </head>
 
