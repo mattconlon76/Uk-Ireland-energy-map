@@ -1,4 +1,4 @@
-// Gas Transmission layer: renders static GeoJSON pipelines and asset markers.
+// Gas Transmission layer: renders static GeoJSON pipelines, animated flow dots and asset markers.
 // Operational data is read from data/gas/operational/latest.json, which scripts/update_gas_operational.py writes.
 
 function initGasTransmission(map, layer) {
@@ -84,6 +84,70 @@ function initGasTransmission(map, layer) {
     `;
   }
 
+  // Animated flow indicators.
+  // Each pipeline gets a dashed overlay with near-zero-length round-capped dashes, which render as dots.
+  // Animating the dash offset moves the dots along the route, so they follow bends and subsea geometry
+  // and stay aligned when the map is zoomed or panned.
+  const FLOW_MODE = { INDICATIVE: 'indicative', MEASURED: 'measured', NO_FLOW: 'no_flow' };
+  const FLOW_DOT_SPACING_PX = 24;  // distance between dots, in screen pixels
+  const FLOW_DOT_LENGTH_PX = 0.1;  // dash length; the round caps make it a dot
+  const FLOW_SPEED_PX_PER_S = 25;  // indicative speed, in screen pixels per second
+
+  // direction: 1 = normal transportation direction, -1 = reverse. magnitude: relative flow from 0 to 1.
+  // Until live data is connected, every pipeline stays in the INDICATIVE state.
+  const defaultFlowState = { mode: FLOW_MODE.INDICATIVE, direction: 1, magnitude: 1 };
+  const flowStates = {};
+  const flowAnimations = [];
+  let flowFrameId = null;
+  let flowLastFrame = null;
+
+  // Sets the flow state for one pipeline. NO_FLOW freezes its dots in place.
+  function setFlowState(pipelineId, state) {
+    if (!Object.values(FLOW_MODE).includes(state.mode)) {
+      throw new Error(`Unknown flow mode: ${state.mode}`);
+    }
+    if (state.mode === FLOW_MODE.INDICATIVE) {
+      flowStates[pipelineId] = defaultFlowState;
+      return;
+    }
+    flowStates[pipelineId] = {
+      mode: state.mode,
+      direction: state.direction === -1 ? -1 : 1,
+      magnitude: Math.min(Math.max(state.magnitude ?? 1, 0), 1)
+    };
+  }
+
+  // Lowering the dash offset moves the dots forward along the route, so a positive step means normal direction.
+  function animateFlows(now) {
+    const dt = flowLastFrame === null ? 0 : Math.min((now - flowLastFrame) / 1000, 0.1);
+    flowLastFrame = now;
+    flowAnimations.forEach(anim => {
+      const s = flowStates[anim.id] || defaultFlowState;
+      if (s.mode === FLOW_MODE.NO_FLOW) return;
+      const step = anim.sign * s.direction * s.magnitude * FLOW_SPEED_PX_PER_S * dt;
+      anim.offset = ((anim.offset - step) % FLOW_DOT_SPACING_PX + FLOW_DOT_SPACING_PX) % FLOW_DOT_SPACING_PX;
+      const el = anim.path.getElement();
+      if (el) el.setAttribute('stroke-dashoffset', anim.offset.toFixed(2));
+    });
+    flowFrameId = requestAnimationFrame(animateFlows);
+  }
+
+  function startFlowAnimation() {
+    if (flowFrameId !== null || flowAnimations.length === 0) return;
+    flowLastFrame = null;
+    flowFrameId = requestAnimationFrame(animateFlows);
+  }
+
+  function stopFlowAnimation() {
+    if (flowFrameId === null) return;
+    cancelAnimationFrame(flowFrameId);
+    flowFrameId = null;
+  }
+
+  // Animation runs only while the Gas Transmission layer is on the map
+  map.on('layeradd', e => { if (e.layer === layer) startFlowAnimation(); });
+  map.on('layerremove', e => { if (e.layer === layer) stopFlowAnimation(); });
+
   Promise.all([
     fetch('./data/gas/transmission_pipelines.geojson').then(r => {
       if (!r.ok) throw new Error('Pipeline data unavailable');
@@ -137,6 +201,17 @@ function initGasTransmission(map, layer) {
         interactive: false,
         keyboard: false
       }).addTo(layer);
+
+      // Flow dots share the base line's coordinate order so they align exactly; reversed segments flip the animation sign instead
+      const dots = L.polyline(coords, {
+        color: '#66b5ff',
+        weight: 4,
+        opacity: 1,
+        lineCap: 'round',
+        dashArray: `${FLOW_DOT_LENGTH_PX} ${FLOW_DOT_SPACING_PX - FLOW_DOT_LENGTH_PX}`,
+        interactive: false
+      }).addTo(layer);
+      flowAnimations.push({ id: p.id, path: dots, offset: 0, sign: p.flow_reverse_coords ? -1 : 1 });
     });
 
     assets.forEach(a => {
@@ -163,10 +238,13 @@ function initGasTransmission(map, layer) {
       marker.addTo(layer);
     });
 
+    // The layer may have been switched on before the data finished loading
+    if (map.hasLayer(layer)) startFlowAnimation();
+
   })
   .catch(error => {
     console.error('Gas transmission data loading error:', error);
   });
 
-  return { getOperationalData };
+  return { getOperationalData, setFlowState, flowModes: FLOW_MODE };
 }
