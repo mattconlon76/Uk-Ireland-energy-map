@@ -89,30 +89,6 @@
       font-size: 13px;
       cursor: pointer;
     }
- /* Light / Dark Toggle */
-#mapStyleToggle {
-  position: absolute;
-  top: 105px;
-  right: 150px;
-  z-index: 1100;
-  background: #17243a;
-  color: white;
-  border: 1px solid #4b607d;
-  border-radius: 6px;
-  padding: 10px 15px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-#mapStyleToggle:hover {
-  background: #304563;
-}
-
-/* Move filters below the map toggle */
-.filter-panel {
-  top: 160px;
-}
   </style>
 </head>
 
@@ -124,60 +100,31 @@
 </header>
 
 <div id="map"></div>
-<!-- Light / Dark Map Toggle -->
-<button id="mapStyleToggle" type="button">
-  ☀️ Light Mode
-</button>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
 
+  // Map bounds cover the UK, Ireland and interconnector countries (France, Belgium, Netherlands, Norway)
+  // Bounds are centred on the initial view (Leaflet centres the map on the bounds when the viewport is wider than them)
+  const mapBounds = L.latLngBounds([40.0, -20.0], [64.0, 13.0]);
+
   // Create the map
-  const map = L.map('map').setView([54.5, -4.5], 6);
+  const map = L.map('map', {
+    minZoom: 5,
+    maxBounds: mapBounds,
+    maxBoundsViscosity: 1.0
+  }).setView([54.5, -3.5], 6);
 
-  // LIGHT MAP
-const lightMap = L.tileLayer(
-  'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-  {
-    attribution: '&copy; OpenStreetMap contributors',
-    maxZoom: 19
-  }
-);
+  // Light basemap
+  L.tileLayer(
+    'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5maw_1_6d32c24b9c2225ebb8ea88f7',
+    {
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+      maxZoom: 19
+    }
+  ).addTo(map);
 
-// DARK MAP
-const darkMap = L.tileLayer(
-  'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_5maw_1_6d32c24b9c2225ebb8ea88f7',
-  {
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-    maxZoom: 19
-  }
-);
-
-// Set dark mode as default
-darkMap.addTo(map);
-// Light / Dark Mode Toggle
-const mapStyleToggle = document.getElementById('mapStyleToggle');
-
-mapStyleToggle.addEventListener('click', function() {
-
-  if (map.hasLayer(darkMap)) {
-
-    map.removeLayer(darkMap);
-    lightMap.addTo(map);
-
-    mapStyleToggle.textContent = '🌙 Dark Mode';
-
-  } else {
-
-    map.removeLayer(lightMap);
-    darkMap.addTo(map);
-
-    mapStyleToggle.textContent = '☀️ Light Mode';
-
-  }
-
-});
   // Create infrastructure layers
   const nuclear = L.layerGroup().addTo(map);
   const ccgt = L.layerGroup().addTo(map);
@@ -185,6 +132,8 @@ mapStyleToggle.addEventListener('click', function() {
   const biomass = L.layerGroup().addTo(map);
   const wind = L.layerGroup().addTo(map);
   const gas = L.layerGroup().addTo(map);
+  // Gas Transmission overlay, off by default (filled by js/gas-transmission.js)
+  const gasTransmission = L.layerGroup();
 
   // Example site data
   // Illustrative test markers, not a verified asset register
@@ -273,9 +222,14 @@ Promise.all([
     "OCGT": ocgt,
     "Biomass": biomass,
     "Wind": wind,
-    "Gas Infrastructure": gas
+    "Gas Infrastructure": gas,
+    "Gas Transmission": gasTransmission
   }).addTo(map);
 
+</script>
+<script src="js/gas-transmission.js"></script>
+<script>
+  initGasTransmission(map, gasTransmission);
 </script>
 
 </body>

@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "icpl-segment-a",
+        "name": "Scotland-Ireland offshore interconnector segment A (ICPL, IC1/IC2 assignment unconfirmed)",
+        "geometry_status": "verified",
+        "flow_reverse_coords": true,
+        "source": "Marine Institute, Offshore Gas Pipeline dataset (feature F43__9), CC BY 4.0. https://atlas.marine.ie/midata/EnergyResourcesInfrastructure/Offshore_Gas_Pipeline.kml.zip",
+        "note": "Offshore alignment from the source dataset. The source does not say whether this is IC1 or IC2."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-6.084083,53.537258],[-6.034992,53.545309],[-5.959831,53.55216],[-5.953051,53.55365],[-5.941801,53.557641],[-5.935631,53.558781],[-5.92664,53.559181],[-5.91167,53.557181],[-5.90716,53.557051],[-5.90147,53.557421],[-5.461492,53.596088],[-5.439872,53.598498],[-5.430672,53.600839],[-5.424162,53.604049],[-5.421042,53.606449],[-5.418572,53.609319],[-4.996905,54.209584],[-4.990515,54.217634],[-4.978305,54.226274],[-4.811536,54.33725],[-4.808396,54.33994],[-4.803596,54.345381],[-4.788946,54.354221],[-4.776176,54.365532],[-4.771316,54.368132],[-4.757216,54.373612],[-4.751216,54.377112],[-4.639286,54.451086],[-4.629216,54.458136],[-4.624476,54.460847],[-4.563756,54.500729],[-4.545336,54.512349],[-4.497437,54.544091],[-4.453247,54.572362],[-4.435777,54.584143],[-4.428767,54.588333],[-4.377627,54.621935],[-4.210067,54.729921],[-4.201507,54.733891],[-4.157967,54.750212],[-4.152697,54.753002],[-4.148767,54.756232],[-4.120738,54.787404]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "icpl-segment-b",
+        "name": "Scotland-Ireland offshore interconnector segment B (ICPL, IC1/IC2 assignment unconfirmed)",
+        "geometry_status": "verified",
+        "flow_reverse_coords": true,
+        "source": "Marine Institute, Offshore Gas Pipeline dataset (feature F43__10), CC BY 4.0. https://atlas.marine.ie/midata/EnergyResourcesInfrastructure/Offshore_Gas_Pipeline.kml.zip",
+        "note": "Offshore alignment from the source dataset. The source does not say whether this is IC1 or IC2."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-6.223371,53.642622],[-6.180959,53.657981],[-6.158869,53.666461],[-6.097559,53.693693],[-6.091049,53.696933],[-6.084829,53.699343],[-5.878558,53.790409],[-5.866738,53.796189],[-5.853018,53.80165],[-5.620007,53.903516],[-5.604787,53.909466],[-5.587367,53.917747],[-5.399966,53.998892],[-5.393826,54.001232],[-5.377225,54.006182],[-5.371925,54.008142],[-5.349815,54.020503],[-5.222645,54.075106],[-5.191484,54.087947],[-5.143475,54.115899],[-4.788084,54.31635],[-4.724024,54.351542],[-4.709524,54.360232],[-4.666804,54.384074],[-4.662004,54.387344],[-4.606355,54.432516],[-4.595395,54.439576],[-4.584335,54.447887],[-4.565965,54.458667],[-4.555875,54.463118],[-4.548155,54.465408],[-4.543015,54.466388],[-4.518444,54.469508],[-4.509804,54.471368],[-4.502504,54.473689],[-4.492284,54.478179],[-4.473214,54.489179],[-4.455934,54.49642],[-4.450144,54.4995],[-4.445764,54.50275],[-4.442054,54.50668],[-4.440014,54.509881],[-4.435164,54.520561],[-4.431764,54.524691],[-4.427064,54.528471],[-4.401274,54.543832],[-4.376955,54.560833],[-4.348635,54.576774],[-4.298465,54.613556],[-4.293305,54.616296],[-4.283785,54.620456],[-4.278695,54.623336],[-4.182955,54.68665],[-4.166015,54.69715],[-4.156845,54.70384],[-4.099625,54.741482],[-4.089965,54.748863],[-4.081545,54.755873],[-4.079215,54.758503],[-4.077676,54.761883],[-4.077746,54.765914],[-4.078106,54.766964],[-4.098202,54.780262]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "snip",
+        "name": "Scotland-Northern Ireland Pipeline (SNIP), Twynholm to Ballylumford",
+        "geometry_status": "indicative",
+        "flow_reverse_coords": false,
+        "source": "Endpoints from GEM Global Gas Infrastructure Tracker (24 in, 135 km) and Wikipedia. Geocodes from OpenStreetMap Nominatim (ODbL).",
+        "note": "INDICATIVE: straight line between approximate endpoints. Not the surveyed pipeline alignment."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-4.0816,54.8669],[-5.7851,54.8449]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "scotland-onshore-link",
+        "name": "Moffat-Beattock-Brighouse Bay onshore link (Scottish transmission)",
+        "geometry_status": "indicative",
+        "flow_reverse_coords": false,
+        "source": "Settlement centroids from OpenStreetMap Nominatim (ODbL). Brighouse Bay compressor station from the OSM polygon centroid.",
+        "note": "INDICATIVE: straight-line corridor between approximate locations. Not the surveyed pipeline alignment."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-3.4444,55.3332],[-3.4516,55.3044],[-4.1097,54.7888]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "isle-of-man-spur",
+        "name": "Isle of Man gas spur (indicative)",
+        "geometry_status": "indicative",
+        "flow_reverse_coords": false,
+        "source": "Spur length 11.7 km and 254 mm from GEM Global Gas Infrastructure Tracker. Glen Mooar location from OpenStreetMap Nominatim (ODbL). Start point is the nearest vertex on segment B.",
+        "note": "INDICATIVE: the spur route and landing point are not verified. The straight-line distance here (about 23 km) does not match GEM's stated 11.7 km length."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-4.666804,54.384074],[-4.4074,54.2415]]
+      }
+    }
+  ]
+}
