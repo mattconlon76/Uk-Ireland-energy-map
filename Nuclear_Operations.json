@@ -2,11 +2,11 @@
   {
     "id": "UK-NUC-001",
     "name": "Sizewell B",
-    "generation_mw": 1206.0,
+    "generation_mw": 1207.0,
     "operating_status": "Operational",
     "next_statutory_outage": "Feb 2028",
-    "data_timestamp": "2026-12-07T11:00:00+00:00",
-    "last_updated": "2026-12-07T11:30:00+00:00",
+    "data_timestamp": "2026-12-11T11:30:00+00:00",
+    "last_updated": "2026-12-11T11:30:00+00:00",
     "reactors": [
       {
         "reactor": "1",
@@ -19,7 +19,7 @@
           },
           {
             "turbine": "2",
-            "generation_mw": 603.0,
+            "generation_mw": 604.0,
             "status": "Nominal full load",
             "next_statutory_outage": "Feb 2028"
           }
@@ -30,18 +30,18 @@
   {
     "id": "UK-NUC-002",
     "name": "Torness",
-    "generation_mw": 1109.0,
-    "operating_status": "Operational",
+    "generation_mw": 590.0,
+    "operating_status": "Partial outage",
     "next_statutory_outage": "Sep 2027",
-    "data_timestamp": "2026-12-07T11:00:00+00:00",
-    "last_updated": "2026-12-07T11:30:00+00:00",
+    "data_timestamp": "2026-12-11T11:30:00+00:00",
+    "last_updated": "2026-12-11T11:30:00+00:00",
     "reactors": [
       {
         "reactor": "1",
         "turbines": [
           {
             "turbine": "1",
-            "generation_mw": 608.0,
+            "generation_mw": 609.0,
             "status": "Nominal full load",
             "next_statutory_outage": "Sep 2027"
           }
@@ -52,8 +52,10 @@
         "turbines": [
           {
             "turbine": "2",
-            "generation_mw": 501.0,
-            "status": "Reducing load prior to off-load refuelling",
+            "generation_mw": -19.0,
+            "status": "Offline for refuelling outage",
+            "shutdown_category": "Planned",
+            "expected_return_to_service": "Dec 24 2026",
             "next_statutory_outage": "Apr 2029"
           }
         ]
@@ -63,18 +65,18 @@
   {
     "id": "UK-NUC-003",
     "name": "Hartlepool",
-    "generation_mw": 1147.0,
+    "generation_mw": 1154.0,
     "operating_status": "Operational",
     "next_statutory_outage": "Mar 2027",
-    "data_timestamp": "2026-12-07T11:00:00+00:00",
-    "last_updated": "2026-12-07T11:30:00+00:00",
+    "data_timestamp": "2026-12-11T11:30:00+00:00",
+    "last_updated": "2026-12-11T11:30:00+00:00",
     "reactors": [
       {
         "reactor": "1",
         "turbines": [
           {
             "turbine": "1",
-            "generation_mw": 569.0,
+            "generation_mw": 576.0,
             "status": "Nominal full load",
             "next_statutory_outage": "Sep 2028"
           }
@@ -96,18 +98,18 @@
   {
     "id": "UK-NUC-004",
     "name": "Heysham 1",
-    "generation_mw": 492.0,
+    "generation_mw": 493.0,
     "operating_status": "Partial outage",
     "next_statutory_outage": "Jun 2027",
-    "data_timestamp": "2026-12-07T11:00:00+00:00",
-    "last_updated": "2026-12-07T11:30:00+00:00",
+    "data_timestamp": "2026-12-11T11:30:00+00:00",
+    "last_updated": "2026-12-11T11:30:00+00:00",
     "reactors": [
       {
         "reactor": "1",
         "turbines": [
           {
             "turbine": "1",
-            "generation_mw": 503.0,
+            "generation_mw": 502.0,
             "status": "Nominal full load",
             "next_statutory_outage": "Jun 2027"
           }
@@ -118,7 +120,7 @@
         "turbines": [
           {
             "turbine": "2",
-            "generation_mw": -11.0,
+            "generation_mw": -9.0,
             "status": "Shutdown to address boiler tube leak",
             "shutdown_category": "Non planned",
             "expected_return_to_service": "January 18 2027",
@@ -131,18 +133,18 @@
   {
     "id": "UK-NUC-005",
     "name": "Heysham 2",
-    "generation_mw": 501.0,
+    "generation_mw": 465.0,
     "operating_status": "Partial outage",
     "next_statutory_outage": "May 2028",
-    "data_timestamp": "2026-12-07T11:00:00+00:00",
-    "last_updated": "2026-12-07T11:30:00+00:00",
+    "data_timestamp": "2026-12-11T11:30:00+00:00",
+    "last_updated": "2026-12-11T11:30:00+00:00",
     "reactors": [
       {
         "reactor": "7",
         "turbines": [
           {
             "turbine": "7",
-            "generation_mw": 523.0,
+            "generation_mw": 511.0,
             "status": "At reduced load on standby boiler feed pumps",
             "next_statutory_outage": "May 2028"
           }
@@ -153,10 +155,10 @@
         "turbines": [
           {
             "turbine": "8",
-            "generation_mw": -22.0,
+            "generation_mw": -46.0,
             "status": "Statutory outage",
             "shutdown_category": "Planned",
-            "expected_return_to_service": "December 10 2026"
+            "expected_return_to_service": "December 11 2026"
           }
         ]
       }
