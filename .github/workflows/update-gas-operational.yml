@@ -1,0 +1,46 @@
+name: Update Gas Operational Data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 12 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gas-operational-data-update
+  cancel-in-progress: false
+
+jobs:
+  update-gas-operational:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate Python script
+        run: python -m py_compile scripts/update_gas_operational.py
+
+      - name: Retrieve latest National Gas data
+        run: python scripts/update_gas_operational.py
+
+      - name: Commit updated gas operational data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/gas/operational/latest.json
+
+          if git diff --cached --quiet; then
+            echo "No changes to gas operational data"
+          else
+            git commit -m "Update National Gas operational data"
+            git push
+          fi

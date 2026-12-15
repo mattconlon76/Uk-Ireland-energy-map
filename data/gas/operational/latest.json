@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-09T11:42:11Z",
+  "source": "National Gas Transmission Operational Data API",
+  "source_url": "https://api.nationalgas.com/operationaldata/v1",
+  "assets": {
+    "moffat-entry": {
+      "flow": {
+        "value": "22.249",
+        "unit": "mscm",
+        "gas_day": "2026-12-08",
+        "published_at": "2026-12-09T07:20:12+00:00",
+        "publication_id": "PUBOB2039",
+        "publication_name": "NTS Physical Flows, Moffat, Interconnector"
+      },
+      "calorific_value": {
+        "value": "40.18",
+        "unit": "MJ/scm",
+        "gas_day": "2026-12-08",
+        "published_at": "2026-12-09T07:20:12+00:00",
+        "publication_id": "PUBOBJ825",
+        "publication_name": "Calorific Value, Moffat, Interconnector"
+      }
+    }
+  }
+}
