@@ -2,24 +2,24 @@
   {
     "id": "UK-NUC-001",
     "name": "Sizewell B",
-    "generation_mw": 1208.0,
+    "generation_mw": 1206.0,
     "operating_status": "Operational",
     "next_statutory_outage": "Feb 2028",
-    "data_timestamp": "2026-12-15T12:00:00+00:00",
-    "last_updated": "2026-12-15T12:00:00+00:00",
+    "data_timestamp": "2026-12-16T12:30:00+00:00",
+    "last_updated": "2026-12-16T13:30:00+00:00",
     "reactors": [
       {
         "reactor": "1",
         "turbines": [
           {
             "turbine": "1",
-            "generation_mw": 603.0,
+            "generation_mw": 602.0,
             "status": "Nominal full load",
             "next_statutory_outage": "Feb 2028"
           },
           {
             "turbine": "2",
-            "generation_mw": 605.0,
+            "generation_mw": 604.0,
             "status": "Nominal full load",
             "next_statutory_outage": "Feb 2028"
           }
@@ -30,18 +30,18 @@
   {
     "id": "UK-NUC-002",
     "name": "Torness",
-    "generation_mw": 596.0,
+    "generation_mw": 592.0,
     "operating_status": "Partial outage",
     "next_statutory_outage": "Sep 2027",
-    "data_timestamp": "2026-12-15T12:00:00+00:00",
-    "last_updated": "2026-12-15T12:00:00+00:00",
+    "data_timestamp": "2026-12-16T12:30:00+00:00",
+    "last_updated": "2026-12-16T13:30:00+00:00",
     "reactors": [
       {
         "reactor": "1",
         "turbines": [
           {
             "turbine": "1",
-            "generation_mw": 616.0,
+            "generation_mw": 612.0,
             "status": "Nominal full load",
             "next_statutory_outage": "Sep 2027"
           }
@@ -65,11 +65,11 @@
   {
     "id": "UK-NUC-003",
     "name": "Hartlepool",
-    "generation_mw": 1159.0,
+    "generation_mw": 1160.0,
     "operating_status": "Operational",
     "next_statutory_outage": "Mar 2027",
-    "data_timestamp": "2026-12-15T12:00:00+00:00",
-    "last_updated": "2026-12-15T12:00:00+00:00",
+    "data_timestamp": "2026-12-16T12:30:00+00:00",
+    "last_updated": "2026-12-16T13:30:00+00:00",
     "reactors": [
       {
         "reactor": "1",
@@ -87,7 +87,7 @@
         "turbines": [
           {
             "turbine": "2",
-            "generation_mw": 578.0,
+            "generation_mw": 579.0,
             "status": "Nominal full load",
             "next_statutory_outage": "Mar 2027"
           }
@@ -101,8 +101,8 @@
     "generation_mw": 493.0,
     "operating_status": "Partial outage",
     "next_statutory_outage": "Jun 2027",
-    "data_timestamp": "2026-12-15T12:00:00+00:00",
-    "last_updated": "2026-12-15T12:00:00+00:00",
+    "data_timestamp": "2026-12-16T12:30:00+00:00",
+    "last_updated": "2026-12-16T13:30:00+00:00",
     "reactors": [
       {
         "reactor": "1",
@@ -133,18 +133,18 @@
   {
     "id": "UK-NUC-005",
     "name": "Heysham 2",
-    "generation_mw": 469.0,
+    "generation_mw": 472.0,
     "operating_status": "Partial outage",
     "next_statutory_outage": "May 2028",
-    "data_timestamp": "2026-12-15T12:00:00+00:00",
-    "last_updated": "2026-12-15T12:00:00+00:00",
+    "data_timestamp": "2026-12-16T12:30:00+00:00",
+    "last_updated": "2026-12-16T13:30:00+00:00",
     "reactors": [
       {
         "reactor": "7",
         "turbines": [
           {
             "turbine": "7",
-            "generation_mw": 514.0,
+            "generation_mw": 516.0,
             "status": "At reduced load on standby boiler feed pumps",
             "next_statutory_outage": "May 2028"
           }
@@ -155,7 +155,7 @@
         "turbines": [
           {
             "turbine": "8",
-            "generation_mw": -45.0,
+            "generation_mw": -44.0,
             "status": "Statutory outage",
             "shutdown_category": "Planned",
             "expected_return_to_service": "December 17 2026"
