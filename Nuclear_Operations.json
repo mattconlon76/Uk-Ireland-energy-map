@@ -2,18 +2,18 @@
   {
     "id": "UK-NUC-001",
     "name": "Sizewell B",
-    "generation_mw": 1206.0,
+    "generation_mw": 1205.0,
     "operating_status": "Operational",
     "next_statutory_outage": "Feb 2028",
-    "data_timestamp": "2026-12-16T12:30:00+00:00",
-    "last_updated": "2026-12-16T13:30:00+00:00",
+    "data_timestamp": "2026-12-17T12:30:00+00:00",
+    "last_updated": "2026-12-17T14:30:00+00:00",
     "reactors": [
       {
         "reactor": "1",
         "turbines": [
           {
             "turbine": "1",
-            "generation_mw": 602.0,
+            "generation_mw": 601.0,
             "status": "Nominal full load",
             "next_statutory_outage": "Feb 2028"
           },
@@ -30,18 +30,18 @@
   {
     "id": "UK-NUC-002",
     "name": "Torness",
-    "generation_mw": 592.0,
+    "generation_mw": 593.0,
     "operating_status": "Partial outage",
     "next_statutory_outage": "Sep 2027",
-    "data_timestamp": "2026-12-16T12:30:00+00:00",
-    "last_updated": "2026-12-16T13:30:00+00:00",
+    "data_timestamp": "2026-12-17T12:30:00+00:00",
+    "last_updated": "2026-12-17T14:30:00+00:00",
     "reactors": [
       {
         "reactor": "1",
         "turbines": [
           {
             "turbine": "1",
-            "generation_mw": 612.0,
+            "generation_mw": 613.0,
             "status": "Nominal full load",
             "next_statutory_outage": "Sep 2027"
           }
@@ -65,18 +65,18 @@
   {
     "id": "UK-NUC-003",
     "name": "Hartlepool",
-    "generation_mw": 1160.0,
+    "generation_mw": 1161.0,
     "operating_status": "Operational",
     "next_statutory_outage": "Mar 2027",
-    "data_timestamp": "2026-12-16T12:30:00+00:00",
-    "last_updated": "2026-12-16T13:30:00+00:00",
+    "data_timestamp": "2026-12-17T12:30:00+00:00",
+    "last_updated": "2026-12-17T14:30:00+00:00",
     "reactors": [
       {
         "reactor": "1",
         "turbines": [
           {
             "turbine": "1",
-            "generation_mw": 581.0,
+            "generation_mw": 584.0,
             "status": "Nominal full load",
             "next_statutory_outage": "Sep 2028"
           }
@@ -87,7 +87,7 @@
         "turbines": [
           {
             "turbine": "2",
-            "generation_mw": 579.0,
+            "generation_mw": 577.0,
             "status": "Nominal full load",
             "next_statutory_outage": "Mar 2027"
           }
@@ -98,18 +98,18 @@
   {
     "id": "UK-NUC-004",
     "name": "Heysham 1",
-    "generation_mw": 493.0,
+    "generation_mw": 492.0,
     "operating_status": "Partial outage",
     "next_statutory_outage": "Jun 2027",
-    "data_timestamp": "2026-12-16T12:30:00+00:00",
-    "last_updated": "2026-12-16T13:30:00+00:00",
+    "data_timestamp": "2026-12-17T12:30:00+00:00",
+    "last_updated": "2026-12-17T14:30:00+00:00",
     "reactors": [
       {
         "reactor": "1",
         "turbines": [
           {
             "turbine": "1",
-            "generation_mw": 502.0,
+            "generation_mw": 501.0,
             "status": "Nominal full load",
             "next_statutory_outage": "Jun 2027"
           }
@@ -133,18 +133,18 @@
   {
     "id": "UK-NUC-005",
     "name": "Heysham 2",
-    "generation_mw": 472.0,
+    "generation_mw": 473.0,
     "operating_status": "Partial outage",
     "next_statutory_outage": "May 2028",
-    "data_timestamp": "2026-12-16T12:30:00+00:00",
-    "last_updated": "2026-12-16T13:30:00+00:00",
+    "data_timestamp": "2026-12-17T12:30:00+00:00",
+    "last_updated": "2026-12-17T14:30:00+00:00",
     "reactors": [
       {
         "reactor": "7",
         "turbines": [
           {
             "turbine": "7",
-            "generation_mw": 516.0,
+            "generation_mw": 519.0,
             "status": "At reduced load on standby boiler feed pumps",
             "next_statutory_outage": "May 2028"
           }
@@ -155,10 +155,10 @@
         "turbines": [
           {
             "turbine": "8",
-            "generation_mw": -44.0,
+            "generation_mw": -46.0,
             "status": "Statutory outage",
             "shutdown_category": "Planned",
-            "expected_return_to_service": "December 17 2026"
+            "expected_return_to_service": "December 18 2026"
           }
         ]
       }
